@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Modern Registration Form</title>
+
+<style>
+/* ===== Global Styles ===== */
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===== Card ===== */
+.card {
+    width: 480px;
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Header ===== */
+.card h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+/* ===== Inputs ===== */
+label {
+    font-weight: 600;
+    margin-top: 12px;
+    display: block;
+    color: #555;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border-radius: 8px;
+    border: 1.5px solid #ccc;
+    transition: 0.3s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #764ba2;
+    box-shadow: 0 0 0 3px rgba(118,75,162,0.2);
+}
+
+textarea {
+    resize: none;
+}
+
+/* ===== Error Text ===== */
+.error {
+    color: #e74c3c;
+    font-size: 13px;
+}
+
+/* ===== Button ===== */
+.btn {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 100%;
+    left: 0;
+    top: 0;
+    background: rgba(255,255,255,0.25);
+    transition: 0.4s;
+}
+
+.btn:hover::after {
+    width: 100%;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* ===== Footer Text ===== */
+.footer {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+    color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Create Your Account</h2>
+
+    <form onsubmit="return validateForm()">
+
+        <label>First Name</label>
+        <input type="text" id="fname">
+        <span class="error" id="fnameError"></span>
+
+        <label>Last Name</label>
+        <input type="text" id="lname">
+        <span class="error" id="lnameError"></span>
+
+        <label>Email</label>
+        <input type="email" required>
+
+        <label>Phone Number</label>
+        <input type="text" id="contact">
+        <span class="error" id="contactError"></span>
+
+        <label>Gender</label>
+        <select required>
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+
+        <label>Date of Birth</label>
+        <input type="date" required>
+
+        <label>Address</label>
+        <textarea rows="3"></textarea>
+
+        <label>Password</label>
+        <input type="password" id="password" required>
+
+        <label>Confirm Password</label>
+        <input type="password" id="confirmPassword" required>
+        <span class="error" id="passwordError"></span>
+
+        <button class="btn">Register</button>
+    </form>
+
+    <div class="footer">
+        Designed by Ian Lacson
+    </div>
+</div>
+
+<script>
+function validateForm() {
+    let valid = true;
+
+    let fname = document.getElementById("fname").value;
+    let lname = document.getElementById("lname").value;
+    let contact = document.getElementById("contact").value;
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+
+    let letters = /^[A-Za-z]+$/;
+    let numbers = /^[0-9]+$/;
+
+    document.getElementById("fnameError").innerHTML = "";
+    document.getElementById("lnameError").innerHTML = "";
+    document.getElementById("contactError").innerHTML = "";
+    document.getElementById("passwordError").innerHTML = "";
+
+    if (!letters.test(fname)) {
+        document.getElementById("fnameError").innerHTML = "Letters only.";
+        valid = false;
+    }
+
+    if (!letters.test(lname)) {
+        document.getElementById("lnameError").innerHTML = "Letters only.";
+        valid = false;
+    }
+
+    if (!numbers.test(contact)) {
+        document.getElementById("contactError").innerHTML = "Numbers only.";
+        valid = false;
+    }
+
+    if (password !== confirmPassword) {
+        document.getElementById("passwordError").innerHTML = "Passwords do not match.";
+        valid = false;
+    }
+
+    return valid;
+}
+</script>
+
+</body>
+</html>
